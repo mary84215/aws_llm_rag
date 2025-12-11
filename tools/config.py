@@ -1,6 +1,32 @@
+import logging
+from datetime import datetime
+from pathlib import Path
 from typing import Dict, Optional
 
 DEFAULT_REGION = "us-east-1"
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR_PATH = ROOT_DIR / "output"
+OUTPUT_DIR_PATH.mkdir(parents=True, exist_ok=True)
+LOG_DIR_PATH = ROOT_DIR / "log"
+LOG_DIR_PATH.mkdir(parents=True, exist_ok=True)
+LOG_FILE_PATH = OUTPUT_DIR_PATH / f"Log_{datetime.now().strftime('%Y-%m-%d')}.txt"
+
+
+LOGGER = logging.getLogger("aws_llm_rag")
+if not LOGGER.handlers:
+    stream_handler = logging.StreamHandler()
+    formatter = logging.Formatter(
+        fmt="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+    stream_handler.setFormatter(formatter)
+    file_handler = logging.FileHandler(LOG_FILE_PATH, encoding="utf-8")
+    file_handler.setFormatter(formatter)
+    LOGGER.addHandler(stream_handler)
+    LOGGER.addHandler(file_handler)
+LOGGER.setLevel(logging.INFO)
+LOGGER.propagate = False
 
 
 class BasicModelConfig:

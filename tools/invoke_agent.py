@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 import boto3
 from botocore.config import Config
 
-from tools.config import AgentInvocationConfig
+from tools.config import AgentInvocationConfig, LOGGER
 
 
 def _project_output_dir() -> Path:
@@ -66,6 +66,7 @@ def invoke_agent(
 ) -> Dict[str, object]:
     """Invoke an Agent and persist both the markdown response and chunk log."""
 
+    LOGGER.info("Start invoking agent", extra={"stage": "init"})
     client = boto3.client(
         "bedrock-agent-runtime",
         region_name=region,
@@ -73,24 +74,42 @@ def invoke_agent(
     )
 
     active_session_id = session_id or uuid.uuid4().hex
-
-    response = client.invoke_agent(
-        agentId=agent_id,
-        agentAliasId=agent_alias_id,
-        sessionId=active_session_id,
-        inputText=prompt,
+    LOGGER.info(
+        "Invoking agent_id=%s alias_id=%s session_id=%s",
+        agent_id,
+        agent_alias_id,
+        active_session_id,
     )
+
+    try:
+        response = client.invoke_agent(
+            agentId=agent_id,
+            agentAliasId=agent_alias_id,
+            sessionId=active_session_id,
+            inputText=prompt,
+        )
+    except Exception:
+        LOGGER.exception("InvokeAgent API call failed")
+        raise
 
     output_segments: List[str] = []
     chunk_records: List[Dict[str, object]] = []
 
-    for event in response.get("responseStream", []):
+    LOGGER.info("Streaming response events")
+
+    for event in response.get("completion", []):
         serialized = _serialize_event(event)
         chunk_records.append(serialized)
         if serialized["type"] == "chunk":
             output_segments.append(serialized.get("text", ""))
+    LOGGER.info(
+        "Finished streaming events: total_events=%d text_chunks=%d",
+        len(chunk_records),
+        len(output_segments),
+    )
 
     generated_markdown = "".join(output_segments)
+    LOGGER.info("Aggregated markdown length=%d", len(generated_markdown))
 
     output_dir = _project_output_dir()
     markdown_path = output_dir / (
@@ -100,8 +119,19 @@ def invoke_agent(
         output_chunk_name or AgentInvocationConfig.CHUNKS_JSON_FILENAME
     )
 
-    markdown_path.write_text(generated_markdown, encoding="utf-8")
-    chunk_path.write_text(json.dumps(chunk_records, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        markdown_path.write_text(generated_markdown, encoding="utf-8")
+        LOGGER.info("Saved markdown output", extra={"path": str(markdown_path)})
+    except Exception:
+        LOGGER.exception("Failed writing markdown output")
+        raise
+
+    try:
+        chunk_path.write_text(json.dumps(chunk_records, indent=2, ensure_ascii=False), encoding="utf-8")
+        LOGGER.info("Saved chunk log", extra={"path": str(chunk_path)})
+    except Exception:
+        LOGGER.exception("Failed writing chunk log")
+        raise
 
     return {
         "sessionId": active_session_id,
@@ -137,15 +167,19 @@ def main() -> None:
     parser = _build_parser()
     args = parser.parse_args()
 
-    result = invoke_agent(
-        args.prompt,
-        agent_id=args.agent_id,
-        agent_alias_id=args.agent_alias_id,
-        session_id=args.session_id,
-        region=args.region,
-        output_markdown_name=args.output_md,
-        output_chunk_name=args.output_json,
-    )
+    try:
+        result = invoke_agent(
+            args.prompt,
+            agent_id=args.agent_id,
+            agent_alias_id=args.agent_alias_id,
+            session_id=args.session_id,
+            region=args.region,
+            output_markdown_name=args.output_md,
+            output_chunk_name=args.output_json,
+        )
+    except Exception:
+        LOGGER.exception("invoke_agent CLI failed")
+        raise
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
