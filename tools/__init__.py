@@ -3,6 +3,7 @@
 __all__ = [
     "config",
     "metadata",
+    "generate_metadata_filter",
     "rephrase",
     "retrieve",
     "retrieve_generate"

@@ -1,17 +1,18 @@
 import boto3
-import json
 from typing import Optional
 
 from botocore.config import Config
 
 from tools.config import RetrieveGenerateConfig
+from tools.generate_metadata_filter import generate_metadata_filter
 
 
 def ret_and_gen(prompt_question: str,
                 knowledge_base_id: str,
                 model_arn: str,
                 region: str = RetrieveGenerateConfig.REGION,
-                number_of_results: Optional[int] = None) -> dict:
+                number_of_results: Optional[int] = None,
+                metadata_filter: Optional[dict] = None) -> dict:
     """
     使用 RetrieveAndGenerate API：從知識庫檢索，再生成簽呈草稿。
     回傳 dict，包含生成文本與引用來源。
@@ -30,10 +31,13 @@ def ret_and_gen(prompt_question: str,
     input_payload = {"text": prompt_question}
 
     # 設定檢索 + 生成流程
+    filter_to_use = metadata_filter if metadata_filter is not None else generate_metadata_filter(prompt_question)
+
     retrieve_and_gen_config = RetrieveGenerateConfig.retrieve_and_gen_config(
         knowledge_base_id=knowledge_base_id,
         model_arn=model_arn,
         number_of_results=number_of_results,
+        metadata_filter=filter_to_use,
     )
 
     response = client.retrieve_and_generate(

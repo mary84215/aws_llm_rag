@@ -9,8 +9,9 @@ from pathlib import Path
 from typing import Callable, List, Optional
 
 from tools.rephrase import rephrase_question
-from tools.retrieve import generate_metadata_filter, retrieve_from_kb
+from tools.retrieve import retrieve_from_kb
 from tools.retrieve_generate import ret_and_gen
+from tools.generate_metadata_filter import generate_metadata_filter
 
 
 def build_parser() -> argparse.ArgumentParser:

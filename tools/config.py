@@ -87,18 +87,27 @@ class RetrieveGenerateConfig:
     TEMPERATURE = 0.2
     TOP_P = 0.9
     @classmethod
-    def retrieve_and_gen_config(cls, knowledge_base_id: str, model_arn: str, number_of_results: Optional[int] = None) -> Dict[str, object]:
+    def retrieve_and_gen_config(
+        cls,
+        knowledge_base_id: str,
+        model_arn: str,
+        number_of_results: Optional[int] = None,
+        metadata_filter: Optional[Dict[str, object]] = None,
+    ) -> Dict[str, object]:
         results = cls.NUMBER_OF_RESULTS if number_of_results is None else number_of_results
+        vector_search_configuration: Dict[str, object] = {
+            "numberOfResults": results,
+            "overrideSearchType": RetrieveConfig.OVERRIDE_SEARCH_TYPE,
+        }
+        if metadata_filter:
+            vector_search_configuration["filter"] = metadata_filter
         return {
             "type": "KNOWLEDGE_BASE",
             "knowledgeBaseConfiguration": {
                 "knowledgeBaseId": knowledge_base_id,
                 "modelArn": model_arn,
                 "retrievalConfiguration": {
-                    "vectorSearchConfiguration": {
-                        "numberOfResults": results,
-                        "overrideSearchType": RetrieveConfig.OVERRIDE_SEARCH_TYPE,
-                    }
+                    "vectorSearchConfiguration": vector_search_configuration,
                 },
                 "generationConfiguration": {
                     "promptTemplate": {
