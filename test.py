@@ -36,23 +36,25 @@ if __name__ == "__main__":
     #     print("No output text found in the response.")
 
     # # retrieve
-    # KB_ID = "JJYFVHJSPA"
+    KB_ID = "JJYFVHJSPA"
 
     # ## 得出chunk
-    # question = "幫我生成SAS地端簽呈，這份簽呈屬於軟體續約，軟體類別為SAS"
+    question = "幫我生成2025 SAS Viya雲端軟體新約簽呈"
     # question = "幫我生成SAS Viya雲端簽呈，這份簽呈屬於軟體新約，軟體類別為SAS Viya"
-    # print("Testing retrieve_from_kb...")
-    # print(json.dumps(rt.retrieve_from_kb(question, KB_ID), indent=2, ensure_ascii=False))
+    print("Testing retrieve_from_kb...")
+    print(json.dumps(rt.retrieve_from_kb(question, KB_ID), indent=2, ensure_ascii=False))
 
     # ## 得出metadata filter 
-    # print(rt._generate_metadata_filter("幫我生成2025 SAS地端簽呈，這份簽呈屬於軟體續約，軟體類別為SAS"))
+    #print(rt._generate_metadata_filter("幫我生成2025 SAS Viya雲端軟體新約簽呈"))
     # print(rt._generate_metadata_filter("幫我生成SAS Viya雲端簽呈"))
-    ia.invoke_agent(
-        prompt="幫我生成2025 SAS地端簽呈，這份簽呈屬於軟體續約，軟體類別為SAS",
-        agent_alias_id="NDIZ1PJQFD",
-        agent_id="ZTMZOI2SYI",
-        session_id="test_session",
-        region="us-east-1",
-        output_markdown_name="agent_output.md",
-        output_chunk_name="agent_output_chunk.json",
-    )
+
+    # Agent
+    # ia.invoke_agent(
+    #     prompt="幫我生成2025 SAS地端軟體續約簽呈",
+    #     agent_alias_id="NDIZ1PJQFD",
+    #     agent_id="ZTMZOI2SYI",
+    #     session_id="test_session",
+    #     region="us-east-1",
+    #     output_markdown_name="agent_output.md",
+    #     output_chunk_name="agent_output_chunk.json",
+    # )

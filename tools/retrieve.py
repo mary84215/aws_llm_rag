@@ -93,44 +93,90 @@ QUERY_CONTEXT_TEMPLATE = """
     ```json
     [
     {
-        "key": "Title",
+        "key": "category",
         "type": "STRING",
-        "description": "The title of the movie."
+        "description": "The category of this contract, often but not exclusively on of ['軟體續約','軟體新合約']"
     },
     {
-        "key": "Genre",
+        "key": "environment",
         "type": "STRING",
-        "description": "The genre of the movie. One of ['science fiction', 'comedy', 'drama', 'thriller', 'romance', 'action', 'animated']"
-    },
-    {
-        "key": "Year",
-        "type": "NUMBER",
-        "description": "The year the movie was released (YYYY)"
-    },
-    {
-        "key": "Director",
-        "type": "STRING",
-        "description": "The name of the movie director"
-    },
-    {
-        "key": "Rating",
-        "type": "NUMBER",
-        "description": "A 1-10 rating for the movie"
-    }
-    ]
+        "description": "The environment of the product mentioned in this contract, including such like ['地端','雲端']"
+    }]
     ```
 
     # Input User Query:  
-    What's the average rating of action movies released before 2000?
+    數據部於2025年12月31日續約地端SAS OA軟體，總計3年3000000元，最高簽核至總經理。
 
     # Output Structured Request:
     ```json
     {
-    "query": "What's the average rating of the movies?",
+    "query": "數據部於2025年12月31日購買SAS OA軟體，總計3年3000000元，最高簽核至總經理。",
     "filter": {
         "andAll": [
-        {"lessThan": {"key": "Year", "value": 2000}},
-        {"equals": {"key": "Genre", "value": "action"}}
+        {"equals": {"key": "category", "value": "軟體續約"}},
+        {"equals": {"key": "environment", "value": "地端"}}
+        ]
+    }
+    }
+    ```
+    << Example 2 >>
+    # Metadata Schema:
+    ```json
+    [
+    {
+        "key": "category",
+        "type": "STRING",
+        "description": "The category of this contract, often but not exclusively on of ['軟體續約','軟體新合約']"
+    },
+    {
+        "key": "environment",
+        "type": "STRING",
+        "description": "The environment of the product mentioned in this contract, including such like ['地端','雲端']"
+    }]
+    ```
+
+    # Input User Query:  
+    數據部於2025年12月31日簽新約雲端SAS Viya軟體，總計3年3000000元，最高簽核至總經理。
+
+    # Output Structured Request:
+    ```json
+    {
+    "query": "數據部於2025年12月31日簽約SAS Viya軟體，總計3年3000000元，最高簽核至總經理。",
+    "filter": {
+        "andAll": [
+        {"equals": {"key": "category", "value": "軟體新約"}},
+        {"equals": {"key": "environment", "value": "雲端"}}
+        ]
+    }
+    }
+    ```
+    << Example 3 >>
+    # Metadata Schema:
+    ```json
+    [
+    {
+        "key": "category",
+        "type": "STRING",
+        "description": "The category of this contract, often but not exclusively on of ['軟體續約','軟體新合約']"
+    },
+    {
+        "key": "environment",
+        "type": "STRING",
+        "description": "The environment of the product mentioned in this contract, including such like ['地端','雲端']"
+    }]
+    ```
+
+    # Input User Query:  
+    數據部於2025年12月31日續約SAS地端軟體，總計3年3000000元，最高簽核至總經理。
+
+    # Output Structured Request:
+    ```json
+    {
+    "query": "數據部於2025年12月31日購買SAS軟體，總計3年3000000元，最高簽核至總經理。",
+    "filter": {
+        "andAll": [
+        {"equals": {"key": "category", "value": "軟體續約"}},
+        {"equals": {"key": "environment", "value": "地端"}}
         ]
     }
     }
@@ -140,8 +186,16 @@ QUERY_CONTEXT_TEMPLATE = """
     # Metadata Schema
     ```json
     [
-        {"description":"產品名稱 (product_name)，為SAS, SAS Viya或是DataStage", "key":"product_name", "type":"STRING"}
-    ]
+    {
+        "key": "category",
+        "type": "STRING",
+        "description": "The category of this contract, often but not exclusively on of ['軟體續約','軟體新合約']"
+    },
+    {
+        "key": "environment",
+        "type": "STRING",
+        "description": "The environment of the product mentioned in this contract, including such like ['地端','雲端']"
+    }]
     ```
 
     # Input User Query:
