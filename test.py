@@ -11,19 +11,20 @@ import tools.generate_metadata_filter as gm
 
 
 if __name__ == "__main__":
-    # rephrase
+    #----------------------rephrase ----------------------
     # prompt = "幫我生成SAS軟體採購簽呈"
     # print("Testing rephrase_question...")
     # print(f"Input : {prompt}")
     # print(f"Output: {rf.rephrase_question(prompt)}")
 
-    # #retrieve and generate
+    #----------------------retrieve and generate ----------------------
 
     KB_ID = "JJYFVHJSPA"
     MODEL_ARN = "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-pro-v1:0"
-    question = "幫我生成2025 SAS Viya雲端軟體新約簽呈。"
+    question = "我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"
+    #question = "今天天氣如何"
     print("Testing ret_and_gen...")
-    response = rg.ret_and_gen(question, KB_ID, MODEL_ARN)
+    response = rg.ret_and_gen(question, KB_ID, MODEL_ARN, number_of_results = 3)
     #print(json.dumps(response, indent=2, ensure_ascii=False))
 
     output_text = response.get("output", {}).get("text")
@@ -36,20 +37,22 @@ if __name__ == "__main__":
     else:
         print("No output text found in the response.")
 
-    # # retrieve
+    #----------------------retrieve ----------------------
     # KB_ID = "JJYFVHJSPA"
 
     # ## 得出chunk
+    # question = "今天天氣如何"
     # question = "幫我生成2025 SAS Viya雲端軟體新約簽呈"
-    # question = "幫我生成SAS Viya雲端簽呈，這份簽呈屬於軟體新約，軟體類別為SAS Viya"
-    # print("Testing retrieve_from_kb...")
-    # print(json.dumps(rt.retrieve_from_kb(question, KB_ID), indent=2, ensure_ascii=False))
+    # question = "我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"
+    # print(json.dumps(rt.retrieve_from_kb(question, KB_ID, "us-east-1", number_of_results=5), indent=2, ensure_ascii=False))
 
     # ## 得出metadata filter 
     # print(gm.generate_metadata_filter("幫我生成2025 SAS Viya雲端軟體新約簽呈"))
-    # print(gm.generate_metadata_filter("幫我生成SAS Viya雲端簽呈"))
+    # print(gm.generate_metadata_filter("今天天氣如何"))
+    # print(gm.generate_metadata_filter("幫我生成2025 DataStage地端軟體續約簽呈。"))
+    # print(gm.generate_metadata_filter("我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"))
 
-    # Agent
+    #---------------------- Agent ----------------------
     # ia.invoke_agent(
     #     prompt="幫我生成2025 SAS地端軟體續約簽呈",
     #     agent_alias_id="NDIZ1PJQFD",

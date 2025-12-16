@@ -33,6 +33,9 @@ def ret_and_gen(prompt_question: str,
     # 設定檢索 + 生成流程
     filter_to_use = metadata_filter if metadata_filter is not None else generate_metadata_filter(prompt_question)
 
+    #if filter_to_use is None:
+    #    return {"output": {"text": "我沒有相關知識，無法回答"}}
+
     retrieve_and_gen_config = RetrieveGenerateConfig.retrieve_and_gen_config(
         knowledge_base_id=knowledge_base_id,
         model_arn=model_arn,

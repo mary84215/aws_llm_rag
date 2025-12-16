@@ -80,11 +80,10 @@ class RetrieveGenerateConfig:
         "以下為來自知識庫的檢索結果：\n"
         "$search_results$\n"
         "\n"
-        "請根據上述檢索結果撰寫草稿，並且保留使用者輸入的關鍵資訊，不新增使用者未提及的內容。\n"
-        "草稿開始："
+        "請根據上述檢索結果撰寫簽呈，並且保留使用者輸入的關鍵資訊，不新增使用者未提及的內容。\n"
     )
-    MAX_TOKENS = 1500
-    TEMPERATURE = 0.2
+    MAX_TOKENS = 2500
+    TEMPERATURE = 0
     TOP_P = 0.9
     @classmethod
     def retrieve_and_gen_config(
