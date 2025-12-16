@@ -21,8 +21,8 @@ if __name__ == "__main__":
 
     KB_ID = "JJYFVHJSPA"
     MODEL_ARN = "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-pro-v1:0"
-    question = "我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"
-    #question = "今天天氣如何"
+    #question = "我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"
+    question = "今天天氣如何"
     print("Testing ret_and_gen...")
     response = rg.ret_and_gen(question, KB_ID, MODEL_ARN, number_of_results = 3)
     #print(json.dumps(response, indent=2, ensure_ascii=False))
