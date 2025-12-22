@@ -49,7 +49,7 @@ class BasicModelConfig:
 
 class RetrieveConfig:
     REGION = DEFAULT_REGION
-    NUMBER_OF_RESULTS = 3
+    NUMBER_OF_RESULTS = 5
     OVERRIDE_SEARCH_TYPE = "SEMANTIC"
 
     @classmethod
@@ -68,7 +68,7 @@ class RetrieveConfig:
 
 class RetrieveGenerateConfig:
     REGION = DEFAULT_REGION
-    NUMBER_OF_RESULTS = 3
+    NUMBER_OF_RESULTS = 5
     PROMPT_TEMPLATE = (
         "你是保險公司內部的文件助手，提供以下服務：\n\n"
         "<服務>\n"

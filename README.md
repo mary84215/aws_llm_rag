@@ -136,7 +136,7 @@ python test_lambda.py
 
 Lambda 部署時需要：
 - 將整個 tools/ 資料夾一起打包
-- 設定環境變數 KNOWLEDGE_BASE_ID 和 MODEL_ARN
+- 設定環境變數 KNOWLEDGE_BASE_ID, NUMBER_OF_RESULTS 和 MODEL_ARN
 - 確保 Lambda 執行角色有 bedrock-agent-runtime 權限
 
 Lambda 函數會回傳 JSON 格式，包含 draft_text 欄位存放生成的簽呈草稿。
