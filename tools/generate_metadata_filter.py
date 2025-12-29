@@ -269,11 +269,33 @@ def _generate_metadata_filter(query: str) -> Optional[dict]:
         except json.JSONDecodeError:
             return None
 
-    return metadata_filter if isinstance(metadata_filter, dict) else None
+    if not isinstance(metadata_filter, dict):
+        return None
+
+    return _simplify_singleton_logical_filters(metadata_filter)
+
+
+def _simplify_singleton_logical_filters(metadata_filter: dict) -> Optional[dict]:
+    """Flatten logical filters with a single child into the child filter."""
+
+    def _simplify(value: Any) -> Any:
+        if isinstance(value, dict):
+            if len(value) == 1:
+                key, child = next(iter(value.items()))
+                if key in ("andAll", "orAll") and isinstance(child, list):
+                    if len(child) == 1:
+                        return _simplify(child[0])
+                    return {key: [_simplify(item) for item in child]}
+            return {k: _simplify(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [_simplify(item) for item in value]
+        return value
+
+    simplified = _simplify(metadata_filter)
+    return simplified if isinstance(simplified, dict) else None
 
 
 def generate_metadata_filter(question: str) -> Optional[dict]:
     """Public helper to expose metadata-filter generation to other modules/CLI."""
 
     return _generate_metadata_filter(question)
-

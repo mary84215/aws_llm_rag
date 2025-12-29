@@ -47,10 +47,10 @@ if __name__ == "__main__":
     # print(json.dumps(rt.retrieve_from_kb(question, KB_ID, "us-east-1", number_of_results=5), indent=2, ensure_ascii=False))
 
     # ## 得出metadata filter 
-    #print(gm.generate_metadata_filter("SAS 續約費用核銷:SAS EG 軟體為目前國泰金控同仁主要使用的數據分析工具，不需複雜的程式撰寫，可透過拖拉點選方式操作及流程圖，大幅降低同仁分析之技術門檻。"))
+    print(gm.generate_metadata_filter("SAS 續約費用核銷:SAS EG 軟體為目前國泰金控同仁主要使用的數據分析工具，不需複雜的程式撰寫，可透過拖拉點選方式操作及流程圖，大幅降低同仁分析之技術門檻。"))
     #print(gm.generate_metadata_filter("今天天氣如何"))
     #print(gm.generate_metadata_filter("幫我生成2025 DataStage地端軟體續約簽呈。"))
-    print(gm.generate_metadata_filter("我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"))
+    #print(gm.generate_metadata_filter("我是保險公司員工，需要撰寫內部公文(亦即簽呈)請示主管是否可以購買軟體。SAS軟體是三年一約，上次續約是2023年，因此幫我生成2026 SAS OA地端軟體續約簽呈。"))
 
     #---------------------- Agent ----------------------
     # ia.invoke_agent(
